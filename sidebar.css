@@ -269,7 +269,9 @@
     border: 0; box-shadow: none; border-radius: 6px; background: transparent; color: inherit;
     text-align: left;
 }
-.sf-main .pt-group button.sf-el.pt-group-btn:is(:hover, :focus-visible) { background: var(--hover); }
+.sf-main .pt-group:hover > .pt-title-area > button.sf-el.pt-group-btn,
+.sf-main .pt-group > .pt-title-area:has(.sf-menu.open) > button.sf-el.pt-group-btn,
+.sf-main .pt-group button.sf-el.pt-group-btn:focus-visible { background: var(--hover); }
 .pt-pinned-btn .pt-group-name { font-size: 11.5px; opacity: 0.72; }
 .pt-pinned-group:hover .pt-pinned-btn .pt-group-name,
 .pt-pinned-btn:focus-visible .pt-group-name { opacity: 0.95; }
@@ -338,10 +340,11 @@
 .pt-title-area .sf-menu-trigger,
 .pt-title-area > button[data-role="pt-more"],
 .pt-row-actions > button[data-role="pt-pin"],
+.pt-row-actions > button[data-role="pt-new"],
 .pt-row-actions > button[data-role="pt-more"] {
     width: 22px; min-width: 22px; height: 22px; padding: 0; gap: 0; justify-content: center; border-radius: 5px;
 }
-.pt-row-actions > button[data-role="pt-pin"] .sf-btn-label { display: none; }
+.pt-row-actions > :is(button[data-role="pt-pin"], button[data-role="pt-new"]) .sf-btn-label { display: none; }
 .sf-main .pt-tab.pt-pinned .pt-row-actions > button.sf.sf-button.on[data-role="pt-pin"] {
     color: var(--accent, var(--ansi4, #007ac1));
     background: transparent; border: 1px solid transparent; box-shadow: none;
@@ -370,6 +373,10 @@
 .pt-hover-menus :is(.pt-history-actions:hover, .pt-history-actions:focus-within) .pt-history-count {
     opacity: 0;
 }
+.pt-hover-menus :is(.pt-group:not(.pt-pinned-group):hover > .pt-title-area, .pt-group:not(.pt-pinned-group) > .pt-title-area:focus-within, .pt-group:not(.pt-pinned-group) > .pt-title-area:has(.sf-menu.open)):has(> .pt-row-actions) .pt-group-name {
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent calc(100% - 20px));
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent calc(100% - 20px));
+}
 .pt-hover-menus :is(.pt-history-actions:hover, .pt-history-actions:focus-within) > .pt-history-item .pt-history-head {
     mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent calc(100% - 22px));
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent calc(100% - 22px));
@@ -382,7 +389,7 @@
 .pt-hover-menus .pt-history-actions:has(> .pt-history-item) > button[data-role="pt-more"] {
     top: 5px; bottom: auto; height: 22px;
 }
-.pt-hover-menus .pt-title-area :is(.sf-menu-trigger, button[data-role="pt-more"], button[data-role="pt-pin"]) {
+.pt-hover-menus .pt-title-area :is(.sf-menu-trigger, button[data-role="pt-more"], button[data-role="pt-pin"], button[data-role="pt-new"]) {
     color: inherit; background: transparent; border: 1px solid transparent; box-shadow: none;
     opacity: var(--pt-menu-opacity);
 }
@@ -390,7 +397,7 @@
     color: var(--accent, var(--ansi4, #007ac1));
     background: transparent; border-color: transparent; box-shadow: none;
 }
-.pt-hover-menus .pt-title-area :is(.sf-menu-trigger, button[data-role="pt-more"], button[data-role="pt-pin"]):is(:hover, :focus-visible),
+.pt-hover-menus .pt-title-area :is(.sf-menu-trigger, button[data-role="pt-more"], button[data-role="pt-pin"], button[data-role="pt-new"]):is(:hover, :focus-visible),
 .sf-main .pt-hover-menus .pt-tab.pt-pinned .pt-row-actions > button.sf.sf-button.on[data-role="pt-pin"]:is(:hover, :focus-visible),
 .pt-hover-menus .pt-title-area:has(.sf-menu.open) .sf-menu-trigger {
     background: var(--hover); border-color: var(--l1, var(--l2));

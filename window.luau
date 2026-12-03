@@ -332,12 +332,9 @@ local function menuItems(key, isTab)
         end
         return items
     end
-    local items = {}
-    if headings[key] and projects.isAbsolute(headings[key].path) then
-        table.insert(items, { id = "new-" .. key, label = "新建对话", icon = "plus" })
-    end
-    table.insert(items, { id = "rename-" .. key, label = "重命名项目", icon = "pen" })
-    return items
+    return {
+        { id = "rename-" .. key, label = "重命名项目", icon = "pen" },
+    }
 end
 
 local function actionMenu(title, items, fallback, anchored)
@@ -551,8 +548,23 @@ local function render(pinnedGroup, groups, anchored)
             ui.el("span", { class = "pt-group-name", text = g.label }),
             ui.el("span", { class = "pt-group-count", text = count }),
         })
+        local trailing
+        if projects.isAbsolute(g.path) then
+            local newBtn = ui.button("", {
+                key = "new", role = "pt-new", icon = "plus", size = "sm", variant = "quiet",
+                title = "在「" .. g.label .. "」中新建对话",
+                aria = "在「" .. g.label .. "」中新建对话",
+                actions = { click = "new-" .. g.id },
+            })
+            trailing = ui.el("div", { key = "actions", class = "pt-row-actions" }, {
+                newBtn,
+                rowMenu(g.id, g.label, false, anchored),
+            })
+        else
+            trailing = rowMenu(g.id, g.label, false, anchored)
+        end
         table.insert(nodes, row(if g.closed then "pt-group pt-group-closed" else "pt-group",
-            g.id, heading, rowMenu(g.id, g.label, false, anchored),
+            g.id, heading, trailing,
             if g.closed then indicators.group(g) else nil))
         if not g.closed then
             for _, tab in g.tabs do
